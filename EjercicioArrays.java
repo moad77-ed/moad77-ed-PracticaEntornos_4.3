@@ -33,13 +33,7 @@ public class EjercicioArrays {
         
         procesarEstadisticas(control, numAlumnos);
 
-        double[] calif = new double[40];
-        for (int j=0; j<31; j++){
-            calif[j] = (int)(Math.random()*11);
-        }
-        System.out.println("Nota antigua alumno nº4: " + calif[3]); 
-        calif[3] = 6;
-        System.out.println("Nota nueva   alumno nº4: " + calif[3]);
+        modificarNotaAlumno();
     }
 
     public static int[] calcularExtremos(Integer[] control) {
@@ -96,6 +90,10 @@ public class EjercicioArrays {
             System.out.println("Estadística nota tramo <=" + (i+1) + " = " + sol + "%");
         }
 
+        procesarAprobados(calificaciones, numAlumnos);
+    }
+
+    public static void procesarAprobados(float[] calificaciones, int numAlumnos) {
         int[] aprobados = new int[numAlumnos];
         int[] suspensos = new int[numAlumnos];
         int countAprobados = 0;
@@ -133,5 +131,15 @@ public class EjercicioArrays {
         }
         System.out.println("Resumen de aprobados: " + Arrays.toString(a));
         System.out.println("Resumen de suspensos: " + Arrays.toString(s));
+    }
+
+    public static void modificarNotaAlumno() {
+        double[] calif = new double[40];
+        for (int j=0; j<31; j++){
+            calif[j] = (int)(Math.random()*11);
+        }
+        System.out.println("Nota antigua alumno nº4: " + calif[3]); 
+        calif[3] = 6;
+        System.out.println("Nota nueva   alumno nº4: " + calif[3]);
     }
 }
