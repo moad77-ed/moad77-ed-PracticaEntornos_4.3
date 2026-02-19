@@ -7,40 +7,34 @@ public class EjercicioArrays {
     public static void main(String[] args) {
         int numAlumnos = 40;
         Integer[] control = new Integer[numAlumnos];
-        int[] listaClase;
 
         for(int i=0; i < control.length; i++){
             control[i] = (int)(Math.random()*11);
         }
 
-        int[] extremos = calcularExtremos(control);
-        int minNota = extremos[0];
-        int maxNota = extremos[1];
-
-        listaClase = new int[numAlumnos];
-        for (int i = 0; i < numAlumnos; i++){
-            listaClase[i] = i+1;
-        }
+        int[] extremos = obtenerExtremos(control);
+        int[] listaClase = generarListaClase(numAlumnos);
 
         List notas = Arrays.asList(control);
-        int indMinNota = notas.indexOf(minNota) + 1;
-        int indMaxNota = notas.indexOf(maxNota) + 1;
-
-        System.out.println("Mínimo es: " + minNota);
-        System.out.println("Máximo es: " + maxNota);
-        System.out.println("Indice del mínimo es : " + indMinNota);
-        System.out.println("Indice del máximo es : " + indMaxNota);
+        System.out.println("Mínimo es: " + extremos[0]);
+        System.out.println("Máximo es: " + extremos[1]);
+        System.out.println("Indice del mínimo es : " + (notas.indexOf(extremos[0]) + 1));
+        System.out.println("Indice del máximo es : " + (notas.indexOf(extremos[1]) + 1));
+        System.out.println("Lista de clase :" + Arrays.toString(listaClase));
         
-        procesarEstadisticas(control, numAlumnos);
+        float[] calificaciones = calcularCalificaciones(control, numAlumnos);
+        
+        mostrarEstadisticas(calificaciones, numAlumnos);
 
-        modificarNotaAlumno();
+        gestionarAprobadosSuspensos(calificaciones, numAlumnos);
+
+        ejecutarInsercionManual();
     }
 
-    public static int[] calcularExtremos(Integer[] control) {
+    public static int[] obtenerExtremos(Integer[] control) {
         int minNota = 0;
         int maxNota = 0;
         int postEval;
-
         postEval = 11;
         for(int i=0; i<control.length; i++){
             int preEval = control[i];
@@ -49,7 +43,6 @@ public class EjercicioArrays {
                 postEval = control[i];
             }
         }
-
         postEval = 0;
         for(int i=0; i<control.length; i++){
             int preEval = control[i];
@@ -61,58 +54,63 @@ public class EjercicioArrays {
         return new int[]{minNota, maxNota};
     }
 
-    public static void procesarEstadisticas(Integer[] control, int numAlumnos) {
+    public static int[] generarListaClase(int numAlumnos) {
+        int[] lista = new int[numAlumnos];
+        for (int i = 0; i < numAlumnos; i++){
+            lista[i] = i+1;
+        }
+        return lista;
+    }
+
+    public static float[] calcularCalificaciones(Integer[] control, int numAlumnos) {
         int[] practicas = new int[numAlumnos];
         float[] calificaciones = new float[numAlumnos];
-        float[] estadistica = new float[10];
-
         for(int i=0; i < practicas.length; i++){
             practicas[i] = (int)(Math.random()*11);
         }
-
         for(int i = 0; i<control.length; i++){
             calificaciones[i] = (((float) control[i] + (float) practicas[i]) / 2);
         }
-        
+        System.out.println("Prácticas      :" + Arrays.toString(practicas));
+        System.out.println("Calificaciones :" + Arrays.toString(calificaciones));
+        return calificaciones;
+    }
+
+    public static void mostrarEstadisticas(float[] calificaciones, int numAlumnos) {
+        float[] estadistica = new float[10];
         for (int i=0; i<10; i++){
             float count = 0;
-            for (int j=0; j<control.length; j++){
+            for (int j=0; j<calificaciones.length; j++){
                 if ((i < calificaciones[j]) && ((i+1) >= calificaciones[j] )) {
                     count += 1;
                 }
             }
             if (count != 0){
                 estadistica[i] = ( (float)count / numAlumnos);
-            } else { 
-                estadistica[i] = 0;
-            }
+            }else{ estadistica[i] = 0;}
             double sol = (Math.round(estadistica[i] * 10000.0)) / 100.0;
             System.out.println("Estadística nota tramo <=" + (i+1) + " = " + sol + "%");
         }
-
-        procesarAprobados(calificaciones, numAlumnos);
     }
 
-    public static void procesarAprobados(float[] calificaciones, int numAlumnos) {
+    public static void gestionarAprobadosSuspensos(float[] calificaciones, int numAlumnos) {
         int[] aprobados = new int[numAlumnos];
         int[] suspensos = new int[numAlumnos];
         int countAprobados = 0;
         int countSuspensos = 0;
-
         for (int i=0; i<numAlumnos; i++){
             if (calificaciones[i] < 5){
                 aprobados[i] = i;
                 countAprobados += 1;
-            } else { 
+            }else{ 
                 suspensos[i] = i;
                 countSuspensos += 1;
             }
         }        
-
+        
         int i = 0, x = 0;
         int[] a = new int[countAprobados];
         int[] s = new int[countSuspensos];
-
         while(i < aprobados.length){
             if(aprobados[i] != 0){
                 a[x] = aprobados[i];
@@ -120,7 +118,6 @@ public class EjercicioArrays {
             }
             i++;
         }
-        
         i = x = 0;
         while(i < suspensos.length){
             if(suspensos[i] != 0){
@@ -129,11 +126,11 @@ public class EjercicioArrays {
             }
             i++;
         }
-        System.out.println("Resumen de aprobados: " + Arrays.toString(a));
-        System.out.println("Resumen de suspensos: " + Arrays.toString(s));
+        System.out.println("Resumen aprobados: " + Arrays.toString(a));
+        System.out.println("Resumen suspensos: " + Arrays.toString(s));
     }
 
-    public static void modificarNotaAlumno() {
+    public static void ejecutarInsercionManual() {
         double[] calif = new double[40];
         for (int j=0; j<31; j++){
             calif[j] = (int)(Math.random()*11);
