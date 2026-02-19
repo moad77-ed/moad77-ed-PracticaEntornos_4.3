@@ -8,14 +8,44 @@ public class EjercicioArrays {
         int numAlumnos = 40;
         Integer[] control = new Integer[numAlumnos];
         int[] listaClase;
-        int maxNota = 0;
-        int minNota = 0;
-        int indMaxNota, indMinNota;
-        int postEval;
 
         for(int i=0; i < control.length; i++){
             control[i] = (int)(Math.random()*11);
         }
+
+        int[] extremos = calcularExtremos(control);
+        int minNota = extremos[0];
+        int maxNota = extremos[1];
+
+        listaClase = new int[numAlumnos];
+        for (int i = 0; i < numAlumnos; i++){
+            listaClase[i] = i+1;
+        }
+
+        List notas = Arrays.asList(control);
+        int indMinNota = notas.indexOf(minNota) + 1;
+        int indMaxNota = notas.indexOf(maxNota) + 1;
+
+        System.out.println("Mínimo es: " + minNota);
+        System.out.println("Máximo es: " + maxNota);
+        System.out.println("Indice del mínimo es : " + indMinNota);
+        System.out.println("Indice del máximo es : " + indMaxNota);
+        
+        procesarEstadisticas(control, numAlumnos);
+
+        double[] calif = new double[40];
+        for (int j=0; j<31; j++){
+            calif[j] = (int)(Math.random()*11);
+        }
+        System.out.println("Nota antigua alumno nº4: " + calif[3]); 
+        calif[3] = 6;
+        System.out.println("Nota nueva   alumno nº4: " + calif[3]);
+    }
+
+    public static int[] calcularExtremos(Integer[] control) {
+        int minNota = 0;
+        int maxNota = 0;
+        int postEval;
 
         postEval = 11;
         for(int i=0; i<control.length; i++){
@@ -34,32 +64,7 @@ public class EjercicioArrays {
                 postEval = control[i];
             }
         }
-
-        listaClase = new int[numAlumnos];
-        for (int i = 0; i < numAlumnos; i++){
-            listaClase[i] = i+1;
-        }
-
-        List notas = Arrays.asList(control);
-        indMinNota = notas.indexOf(minNota) + 1;
-        indMaxNota = notas.indexOf(maxNota) + 1;
-
-        System.out.println("Mínimo es: " + minNota);
-        System.out.println("Máximo es: " + maxNota);
-        System.out.println("Indice del mínimo es : " + indMinNota);
-        System.out.println("Indice del máximo es : " + indMaxNota);
-        System.out.println("Lista de clase :" + Arrays.toString(listaClase));
-        System.out.println("Array de Notas :" + notas);
-        
-        procesarEstadisticas(control, numAlumnos);
-
-        double[] calif = new double[40];
-        for (int j=0; j<31; j++){
-            calif[j] = (int)(Math.random()*11);
-        }
-        System.out.println("Nota antigua alumno nº4: " + calif[3]); 
-        calif[3] = 6;
-        System.out.println("Nota nueva   alumno nº4: " + calif[3]);
+        return new int[]{minNota, maxNota};
     }
 
     public static void procesarEstadisticas(Integer[] control, int numAlumnos) {
@@ -74,9 +79,6 @@ public class EjercicioArrays {
         for(int i = 0; i<control.length; i++){
             calificaciones[i] = (((float) control[i] + (float) practicas[i]) / 2);
         }
-
-        System.out.println("Prácticas      :" + Arrays.toString(practicas));
-        System.out.println("Calificaciones :" + Arrays.toString(calificaciones));
         
         for (int i=0; i<10; i++){
             float count = 0;
@@ -109,9 +111,6 @@ public class EjercicioArrays {
             }
         }        
 
-        System.out.println("Relación de aprobados por nº de lista: " + Arrays.toString(aprobados));
-        System.out.println("Relación de suspensos por nº de lista: " + Arrays.toString(suspensos));
-
         int i = 0, x = 0;
         int[] a = new int[countAprobados];
         int[] s = new int[countSuspensos];
@@ -132,8 +131,7 @@ public class EjercicioArrays {
             }
             i++;
         }
-
-        System.out.println("Resumen  de aprobados por nº de lista: " + Arrays.toString(a));
-        System.out.println("Resumen  de aprobados por nº de lista: " + Arrays.toString(s));
+        System.out.println("Resumen de aprobados: " + Arrays.toString(a));
+        System.out.println("Resumen de suspensos: " + Arrays.toString(s));
     }
 }
