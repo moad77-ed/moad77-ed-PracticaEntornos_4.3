@@ -8,35 +8,16 @@ public class EjercicioArrays {
         int numAlumnos = 40;
         Integer[] control = new Integer[numAlumnos];
         int[] listaClase;
-        int maxNota = 0;
-        int minNota = 0;
-        int indMaxNota, indMinNota;
-        int postEval;
 
         // Genera notas random entre 1 y 10
         for(int i=0; i < control.length; i++){
             control[i] = (int)(Math.random()*11);
         }
 
-        // Buscamos al mayor (mantiene la lógica original de minNota)
-        postEval = 11;
-        for(int i=0; i<control.length; i++){
-            int preEval = control[i];
-            if (preEval < postEval){
-                minNota = preEval;
-                postEval = control[i];
-            }
-        }
-
-        // Buscamos al menor (mantiene la lógica original de maxNota)
-        postEval = 0;
-        for(int i=0; i<control.length; i++){
-            int preEval = control[i];
-            if (preEval > postEval){
-                maxNota = preEval;
-                postEval = control[i];
-            }
-        }
+        // TERCER MÉTODO: Cálculo de máximos y mínimos
+        int[] extremos = calcularExtremos(control);
+        int minNota = extremos[0];
+        int maxNota = extremos[1];
 
         listaClase = new int[numAlumnos];
         for (int i = 0; i < numAlumnos; i++){
@@ -44,17 +25,15 @@ public class EjercicioArrays {
         }
 
         List notas = Arrays.asList(control);
-        indMinNota = notas.indexOf(minNota) + 1;
-        indMaxNota = notas.indexOf(maxNota) + 1;
+        int indMinNota = notas.indexOf(minNota) + 1;
+        int indMaxNota = notas.indexOf(maxNota) + 1;
 
         System.out.println("Mínimo es: " + minNota);
         System.out.println("Máximo es: " + maxNota);
         System.out.println("Indice del mínimo es : " + indMinNota);
         System.out.println("Indice del máximo es : " + indMaxNota);
-        System.out.println("Lista de clase :" + Arrays.toString(listaClase));
-        System.out.println("Array de Notas :" + notas);
         
-        // Llamada al segundo método para procesar el resto de la lógica
+        // SEGUNDO MÉTODO: Procesamiento de estadísticas y aprobados
         procesarEstadisticas(control, numAlumnos);
 
         // Bloque final de inserción manual
@@ -67,7 +46,33 @@ public class EjercicioArrays {
         System.out.println("Nota nueva   alumno nº4: " + calif[3]);
     }
 
-    // Segundo método para simplificar el main
+    public static int[] calcularExtremos(Integer[] control) {
+        int minNota = 0;
+        int maxNota = 0;
+        int postEval;
+
+        // Buscamos al mayor (lógica original)
+        postEval = 11;
+        for(int i=0; i<control.length; i++){
+            int preEval = control[i];
+            if (preEval < postEval){
+                minNota = preEval;
+                postEval = control[i];
+            }
+        }
+
+        // Buscamos al menor (lógica original)
+        postEval = 0;
+        for(int i=0; i<control.length; i++){
+            int preEval = control[i];
+            if (preEval > postEval){
+                maxNota = preEval;
+                postEval = control[i];
+            }
+        }
+        return new int[]{minNota, maxNota};
+    }
+
     public static void procesarEstadisticas(Integer[] control, int numAlumnos) {
         int[] practicas = new int[numAlumnos];
         float[] calificaciones = new float[numAlumnos];
@@ -80,9 +85,6 @@ public class EjercicioArrays {
         for(int i = 0; i<control.length; i++){
             calificaciones[i] = (((float) control[i] + (float) practicas[i]) / 2);
         }
-
-        System.out.println("Prácticas      :" + Arrays.toString(practicas));
-        System.out.println("Calificaciones :" + Arrays.toString(calificaciones));
         
         for (int i=0; i<10; i++){
             float count = 0;
@@ -115,9 +117,6 @@ public class EjercicioArrays {
             }
         }        
 
-        System.out.println("Relación de aprobados por nº de lista: " + Arrays.toString(aprobados));
-        System.out.println("Relación de suspensos por nº de lista: " + Arrays.toString(suspensos));
-
         int i = 0, x = 0;
         int[] a = new int[countAprobados];
         int[] s = new int[countSuspensos];
@@ -138,8 +137,7 @@ public class EjercicioArrays {
             }
             i++;
         }
-
-        System.out.println("Resumen  de aprobados por nº de lista: " + Arrays.toString(a));
-        System.out.println("Resumen  de aprobados por nº de lista: " + Arrays.toString(s));
+        System.out.println("Resumen de aprobados: " + Arrays.toString(a));
+        System.out.println("Resumen de suspensos: " + Arrays.toString(s));
     }
 }
